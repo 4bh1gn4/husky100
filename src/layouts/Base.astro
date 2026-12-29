@@ -1,0 +1,100 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Backdrop from "../components/Backdrop.astro";
+import Blob from "../components/Blob.astro";
+import { url } from "../site";
+import Contact from "../components/Contact.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  current: "home" | "experience" | "research" | "projects";
+}
+
+const { title, description = "Abhigna: software engineering × product thinking.", current } = Astro.props;
+// How the blob arrives on each page.
+const entrances = { home: "chute", experience: "bungee", research: "plane", projects: "drip" } as const;
+const pageTitle = current === "home" ? "Abhigna" : `${title} · Abhigna`;
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
+    <link rel="preload" href={url("/fonts/bricolage-grotesque-latin.woff2")} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={url("/fonts/hanken-grotesk-latin.woff2")} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#0f1218" />
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body data-page={current} data-entrance={entrances[current]}>
+    <a class="skip" href="#main">Skip to content</a>
+    <Backdrop />
+    <Nav current={current} />
+    <main id="main">
+      <slot />
+      <Contact />
+    </main>
+    <Blob />
+    <!-- Shared pen wobble for the hand-drawn sketches. -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="ink-wobble" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" scale="1.6"></feDisplacementMap>
+      </filter>
+    </svg>
+    <script>
+      // Sketches draw themselves on as they scroll into view.
+      const sketches = document.querySelectorAll<SVGElement>("[data-sketch]");
+      if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const io = new IntersectionObserver(
+          (items) =>
+            items.forEach((it) => {
+              if (it.isIntersecting) {
+                it.target.classList.add("seen");
+                io.unobserve(it.target);
+              }
+            }),
+          { rootMargin: "0px 0px -12% 0px" },
+        );
+        sketches.forEach((s) => {
+          s.classList.add("armed");
+          io.observe(s);
+        });
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 50;
+    padding: 0.7rem 1.2rem;
+    border-radius: 999px;
+    background: var(--solid);
+    color: var(--on-solid);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .skip:focus {
+    top: 1rem;
+  }
+  main {
+    position: relative;
+    z-index: 2;
+  }
+</style>

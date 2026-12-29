@@ -1,0 +1,249 @@
+---
+// The nook: two plants, a loveseat and a floor lamp, hand-drawn in ink.
+// Strokes are generated at build time with rough.js (no runtime cost), so every
+// line wobbles, overshoots and doubles back like a real pen sketch.
+import rough from "roughjs";
+
+const gen = rough.generator();
+type Item = { d: string; w?: number; o?: number };
+const base = { roughness: 1.25, bowing: 1.4, strokeWidth: 1.5, stroke: "x" };
+
+let seed = 11;
+const draw = (d: string, opts: Record<string, number> = {}, o = 1): Item[] =>
+  gen.toPaths(gen.path(d, { ...base, seed: seed++, ...opts })).map((p) => ({ d: p.d, w: p.strokeWidth, o }));
+const ellipse = (cx: number, cy: number, w: number, h: number, opts: Record<string, number> = {}, o = 1): Item[] =>
+  gen.toPaths(gen.ellipse(cx, cy, w, h, { ...base, seed: seed++, ...opts })).map((p) => ({ d: p.d, w: p.strokeWidth, o }));
+
+// Couch and lamp sit 130px right and 26px down from their original drawing.
+const couch = [
+  "M36 262 C200 259 430 265 552 260",
+  "M202 148 C198 118 210 104 242 102 L430 100 C460 100 474 114 470 146",
+  "M242 122 C290 117 388 117 430 122",
+  "M174 176 C170 156 182 146 202 148 C218 150 224 162 222 178 L220 238",
+  "M174 176 L178 232 C178 238 184 240 192 240 L220 240",
+  "M498 174 C502 154 490 144 470 146 C454 148 448 160 450 176 L452 238",
+  "M498 174 L494 232 C494 238 488 240 480 240 L452 240",
+  "M222 178 C222 167 234 165 336 165 C438 165 450 167 450 178 L450 203 C450 209 440 211 336 211 C232 211 222 209 222 203 Z",
+  "M336 167 C334 183 337 196 335 211",
+  "M220 240 L452 240",
+  "M222 211 L222 240 M450 211 L450 240",
+  "M230 240 L225 258 M442 240 L447 258",
+  "M234 166 C226 144 234 126 254 125 C274 126 284 138 280 165",
+  "M244 142 C252 138 264 138 270 144",
+];
+const hatch = [
+  "M234 228 l10 -10 M248 228 l10 -10 M262 228 l10 -10",
+  "M408 228 l10 -10 M422 228 l10 -10 M436 228 l10 -10",
+  "M184 222 l8 -8 M184 210 l8 -8 M476 222 l8 -8 M476 210 l8 -8",
+];
+const lamp = [
+  "M510 261 C512 254 528 254 530 261",
+  "M520 256 L520 150",
+  "M500 150 L540 150 L530 118 L510 118 Z",
+  "M532 150 L532 164",
+];
+// A tall fiddle-leaf fig and a snake plant, both taller than the couch, tucked against its arm.
+const leaf = (bx: number, by: number, len: number, deg: number, wid: number) => {
+  const a = (deg * Math.PI) / 180;
+  const tx = bx + Math.cos(a) * len, ty = by + Math.sin(a) * len;
+  const mx = (bx + tx) / 2, my = (by + ty) / 2;
+  const px = -Math.sin(a) * wid, py = Math.cos(a) * wid;
+  const f = (n: number) => n.toFixed(1);
+  return [
+    `M${f(bx)} ${f(by)} Q${f(mx + px)} ${f(my + py)} ${f(tx)} ${f(ty)} Q${f(mx - px)} ${f(my - py)} ${f(bx)} ${f(by)}`,
+    `M${f(bx)} ${f(by)} L${f(bx + Math.cos(a) * len * 0.85)} ${f(by + Math.sin(a) * len * 0.85)}`,
+  ];
+};
+const fig = [
+  "M116 222 L164 222 L158 262 L122 262 Z",
+  "M112 214 L168 214 L166 222 L114 222 Z",
+  "M140 214 C138 182 144 152 138 120 C134 94 142 68 138 44",
+  ...([
+    [138, 190, 34, -155, 11], [140, 176, 36, -25, 12], [141, 154, 40, -160, 13], [139, 138, 38, -20, 13],
+    [136, 118, 40, -150, 14], [137, 102, 36, -32, 12], [140, 86, 38, -142, 13], [139, 68, 34, -42, 12],
+    [138, 52, 30, -118, 11], [138, 44, 28, -68, 10],
+  ] as const).flatMap(([bx, by, len, deg, wid]) => leaf(bx, by, len, deg, wid)),
+];
+const snake = [
+  "M62 224 L100 224 L95 262 L67 262 Z",
+  "M58 216 L104 216 L102 224 L60 224 Z",
+  "M76 216 C70 180 66 140 72 86 C80 130 82 176 82 216",
+  "M82 216 C84 170 90 130 100 98 C100 140 92 180 86 216",
+  "M74 216 C64 186 54 160 44 130 C60 148 70 176 78 216",
+  "M86 216 C96 192 106 176 114 164 C108 184 98 200 90 216",
+  "M80 216 C78 176 80 130 86 72 C90 120 88 176 84 216",
+];
+const stripes = "M73 176 l5 -2 M73 156 l5 -2 M83 150 l4 -2 M84 124 l4 -2 M90 160 l4 -2 M60 170 l4 -3";
+
+const ink: Item[] = [
+  ...couch.flatMap((d) => draw(d)),
+  ...lamp.flatMap((d) => draw(d)),
+  ...fig.flatMap((d) => draw(d, { roughness: 1.05, bowing: 1 })),
+  ...snake.flatMap((d) => draw(d, { roughness: 1.05, bowing: 1 })),
+  ...ellipse(532, 167, 4.5, 4.5, { roughness: 0.6, strokeWidth: 1.2 }),
+];
+const shade: Item[] = [...hatch, stripes].flatMap((d) => draw(d, { strokeWidth: 0.9, roughness: 1.6 }, 0.55));
+---
+
+<div class="nook-scene" data-lamp="off">
+  <div class="glow" aria-hidden="true"></div>
+  <svg viewBox="0 0 560 280" fill="none" stroke="var(--sketch)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <defs>
+      <filter id="pen" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="wobble"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="wobble" scale="1.8" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+      </filter>
+      <filter id="soft" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="7"></feGaussianBlur></filter>
+      <radialGradient id="bulb" cx="50%" cy="0%" r="100%">
+        <stop offset="0" stop-color="#fff1d6" stop-opacity=".55"></stop>
+        <stop offset="1" stop-color="#fff1d6" stop-opacity="0"></stop>
+      </radialGradient>
+    </defs>
+    <path class="beam" d="M502 151 L538 151 L586 262 L454 262 Z" fill="url(#bulb)" stroke="none" filter="url(#soft)"></path>
+    <g filter="url(#pen)">
+      {ink.map((p, i) => <path d={p.d} stroke-width={p.w} opacity={p.o} pathLength="1" style={`--i:${i % 24}`} />)}
+      {shade.map((p, i) => <path class="hatch" d={p.d} stroke-width={p.w} opacity={p.o} pathLength="1" style={`--i:${i % 12}`} />)}
+    </g>
+  </svg>
+  <span class="seat" data-ledge="couch" data-ledge-x="0.5"></span>
+  <button class="lamp-hit" type="button" aria-label="Turn the lamp on" data-lamp-toggle></button>
+</div>
+<div class="dim" aria-hidden="true"></div>
+
+<style>
+  .nook-scene {
+    position: relative;
+    width: min(100%, 560px);
+    aspect-ratio: 560 / 280;
+  }
+  svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: draw 1.5s calc(var(--i) * 0.035s) var(--ease-out) both;
+  }
+  .hatch {
+    animation-delay: calc(0.8s + var(--i) * 0.04s);
+  }
+  .beam {
+    stroke-dasharray: none;
+    animation: none;
+    opacity: 0;
+    transition: opacity 1.6s var(--ease-out);
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  /* Lamp light: a soft warm pool around the shade, off until the blob wakes. */
+  .glow {
+    position: absolute;
+    left: 92.8%;
+    top: 47%;
+    width: 520px;
+    height: 520px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255, 238, 208, 0.16), rgba(255, 238, 208, 0.05) 55%, transparent);
+    opacity: 0;
+    transition: opacity 1.6s var(--ease-out);
+    pointer-events: none;
+  }
+  [data-lamp="on"] .glow {
+    opacity: 1;
+  }
+  [data-lamp="on"] .beam {
+    opacity: 0.6;
+  }
+  :global([data-theme="light"]) .glow {
+    background: radial-gradient(closest-side, rgba(255, 214, 150, 0.32), rgba(255, 214, 150, 0.1) 55%, transparent);
+  }
+
+  /* With the lamp off the whole room sits a touch darker. */
+  .dim {
+    position: fixed;
+    inset: 0;
+    z-index: -1; /* under the page content, over the backdrop: dims the room, never the text */
+    pointer-events: none;
+    background: rgba(4, 6, 10, 0.38);
+    transition: opacity 1.8s var(--ease-out);
+  }
+  :global([data-theme="light"]) .dim {
+    background: rgba(20, 24, 34, 0.07);
+  }
+  :global(html[data-lamp="on"]) .dim {
+    opacity: 0;
+  }
+
+  /* The lamp is a switch: click to toggle the room light. */
+  .lamp-hit {
+    position: absolute;
+    left: 88.6%;
+    top: 41%;
+    width: 8%;
+    height: 54%;
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+    border-radius: 999px;
+  }
+
+  /* The right-hand cushion top, where the blob naps. */
+  .seat {
+    position: absolute;
+    left: 63.8%;
+    width: 13.5%;
+    top: calc(165 / 280 * 100%);
+    height: 2px;
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const scene = document.querySelector<HTMLElement>(".nook-scene");
+  const btn = document.querySelector<HTMLButtonElement>("[data-lamp-toggle]");
+  let lastAuto = 0;
+  const set = (v: "on" | "off") => {
+    root.dataset.lamp = v;
+    scene?.setAttribute("data-lamp", v);
+    btn?.setAttribute("aria-label", v === "on" ? "Turn the lamp off" : "Turn the lamp on");
+  };
+  const remember = (v: string) => {
+    try {
+      sessionStorage.setItem("lamp", v);
+    } catch (e) {}
+  };
+  let stored: string | null = null;
+  let awake = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try {
+    stored = sessionStorage.getItem("lamp");
+    if (sessionStorage.getItem("blobAwake") === "1") awake = true;
+  } catch (e) {}
+  // The lamp comes on when the blob wakes, unless the visitor switched it off earlier.
+  if (awake) set(stored === "off" ? "off" : "on");
+  else
+    document.addEventListener(
+      "blob:wake",
+      () => {
+        set("on");
+        lastAuto = performance.now();
+      },
+      { once: true },
+    );
+  btn?.addEventListener("click", () => {
+    // The same press that woke the blob already lit the lamp; don't switch it straight back off.
+    if (performance.now() - lastAuto < 400) return;
+    const next = root.dataset.lamp === "on" ? "off" : "on";
+    set(next);
+    remember(next);
+  });
+</script>

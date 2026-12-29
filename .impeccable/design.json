@@ -1,0 +1,1027 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T03:01:48.898Z",
+  "title": "Design System: Abhigna",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "canonical": "#0f1218",
+        "oklch": "oklch(18.2% 0.013 264.2)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#23252a",
+          "#3f4249",
+          "#5d6169",
+          "#7e828a",
+          "#a1a5ad",
+          "#c6c9d0",
+          "#eceef3"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#eceff4",
+        "oklch": "oklch(95.1% 0.007 260.7)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#404246",
+          "#5f6165",
+          "#808287",
+          "#a3a5a9",
+          "#c7c9cd",
+          "#edeef1"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#aab1c0",
+        "oklch": "oklch(76.0% 0.023 265.7)",
+        "tonalRamp": [
+          "#090b10",
+          "#21252e",
+          "#3d424d",
+          "#5b616f",
+          "#7c8290",
+          "#9fa5b3",
+          "#c4c9d5",
+          "#ebeef7"
+        ]
+      },
+      "ink-mute": {
+        "role": "neutral",
+        "displayName": "Mute Ink",
+        "canonical": "#8c94a5",
+        "oklch": "oklch(66.6% 0.027 265.5)",
+        "tonalRamp": [
+          "#080b11",
+          "#20252f",
+          "#3c424f",
+          "#5a6171",
+          "#7b8293",
+          "#9ea5b5",
+          "#c3c9d7",
+          "#eaeff8"
+        ]
+      },
+      "ground-light": {
+        "role": "neutral",
+        "displayName": "Paper Ground",
+        "canonical": "#f3f4f7",
+        "oklch": "oklch(96.7% 0.004 271.4)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#414244",
+          "#606164",
+          "#818285",
+          "#a4a5a7",
+          "#c8c9cb",
+          "#eeeef0"
+        ]
+      },
+      "ink-light": {
+        "role": "neutral",
+        "displayName": "Ink (light)",
+        "canonical": "#141822",
+        "oklch": "oklch(21.0% 0.021 267.6)",
+        "tonalRamp": [
+          "#090b10",
+          "#22252d",
+          "#3d424c",
+          "#5c616d",
+          "#7d828f",
+          "#a0a5b1",
+          "#c5c9d4",
+          "#ebeef6"
+        ]
+      },
+      "ink-soft-light": {
+        "role": "neutral",
+        "displayName": "Soft Ink (light)",
+        "canonical": "#4a5263",
+        "oklch": "oklch(43.8% 0.030 265.3)",
+        "tonalRamp": [
+          "#080b12",
+          "#202530",
+          "#3b4251",
+          "#596173",
+          "#7a8295",
+          "#9da5b7",
+          "#c2c9d8",
+          "#e9eff9"
+        ]
+      },
+      "ink-mute-light": {
+        "role": "neutral",
+        "displayName": "Mute Ink (light)",
+        "canonical": "#5d6576",
+        "oklch": "oklch(50.6% 0.029 265.4)",
+        "tonalRamp": [
+          "#080b12",
+          "#202530",
+          "#3b4250",
+          "#596172",
+          "#7a8294",
+          "#9da5b6",
+          "#c2c9d8",
+          "#eaeff9"
+        ]
+      },
+      "blob-hi": {
+        "role": "primary",
+        "displayName": "Blob Blue highlight",
+        "canonical": "#6aa6ff",
+        "oklch": "oklch(72.3% 0.145 258.1)",
+        "tonalRamp": [
+          "#00072a",
+          "#002159",
+          "#083e86",
+          "#265fb1",
+          "#4882d7",
+          "#6fa6f7",
+          "#9dcbff",
+          "#cff1ff"
+        ]
+      },
+      "blob-lo": {
+        "role": "primary",
+        "displayName": "Blob Blue base",
+        "canonical": "#2f6fe0",
+        "oklch": "oklch(56.4% 0.185 260.8)",
+        "tonalRamp": [
+          "#000333",
+          "#001967",
+          "#003799",
+          "#1959c7",
+          "#3d7dee",
+          "#65a2ff",
+          "#94c9ff",
+          "#caf0ff"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus Blue",
+        "canonical": "#8fbaff",
+        "oklch": "oklch(78.5% 0.109 259.6)",
+        "tonalRamp": [
+          "#000923",
+          "#09234c",
+          "#1f4076",
+          "#3a609e",
+          "#5b83c3",
+          "#80a6e4",
+          "#aacbff",
+          "#d8f0ff"
+        ]
+      },
+      "focus-light": {
+        "role": "primary",
+        "displayName": "Focus Blue (light)",
+        "canonical": "#2f6fe0",
+        "oklch": "oklch(56.4% 0.185 260.8)",
+        "tonalRamp": [
+          "#000333",
+          "#001967",
+          "#003799",
+          "#1959c7",
+          "#3d7dee",
+          "#65a2ff",
+          "#94c9ff",
+          "#caf0ff"
+        ]
+      },
+      "pool-a": {
+        "role": "tertiary",
+        "displayName": "Pool Blue",
+        "canonical": "#1d3566",
+        "oklch": "oklch(33.8% 0.091 262.8)",
+        "tonalRamp": [
+          "#030a1f",
+          "#122346",
+          "#2a416e",
+          "#456095",
+          "#6582b9",
+          "#89a5da",
+          "#b2caf7",
+          "#deefff"
+        ]
+      },
+      "pool-b": {
+        "role": "tertiary",
+        "displayName": "Pool Violet",
+        "canonical": "#2a2550",
+        "oklch": "oklch(29.4% 0.076 286.1)",
+        "tonalRamp": [
+          "#0a081b",
+          "#23203f",
+          "#3f3c65",
+          "#5e5b8a",
+          "#7e7cae",
+          "#a19fcf",
+          "#c5c4ee",
+          "#ecebff"
+        ]
+      },
+      "pool-c": {
+        "role": "tertiary",
+        "displayName": "Pool Teal",
+        "canonical": "#173f4a",
+        "oklch": "oklch(34.4% 0.048 218.8)",
+        "tonalRamp": [
+          "#010e12",
+          "#0d2931",
+          "#254852",
+          "#416874",
+          "#628a96",
+          "#87acb8",
+          "#b0cfd9",
+          "#ddf3fa"
+        ]
+      },
+      "pool-a-light": {
+        "role": "tertiary",
+        "displayName": "Pool Blue (light)",
+        "canonical": "#b9cdf5",
+        "oklch": "oklch(84.7% 0.060 264.2)",
+        "tonalRamp": [
+          "#050b18",
+          "#1a243b",
+          "#33425f",
+          "#506184",
+          "#7082a7",
+          "#94a5c8",
+          "#bacae8",
+          "#e4efff"
+        ]
+      },
+      "pool-b-light": {
+        "role": "tertiary",
+        "displayName": "Pool Violet (light)",
+        "canonical": "#d9cff2",
+        "oklch": "oklch(87.3% 0.049 298.4)",
+        "tonalRamp": [
+          "#0d0915",
+          "#272135",
+          "#453d57",
+          "#655b79",
+          "#867c9c",
+          "#a89fbe",
+          "#ccc4df",
+          "#f0ebfe"
+        ]
+      },
+      "pool-c-light": {
+        "role": "tertiary",
+        "displayName": "Pool Teal (light)",
+        "canonical": "#bfe3e6",
+        "oklch": "oklch(89.1% 0.038 202.7)",
+        "tonalRamp": [
+          "#020e0f",
+          "#13292b",
+          "#2b484a",
+          "#48686b",
+          "#68898c",
+          "#8cacaf",
+          "#b4cfd1",
+          "#e0f3f4"
+        ]
+      },
+      "speck": {
+        "role": "tertiary",
+        "displayName": "Speck",
+        "canonical": "#cfdcf5",
+        "oklch": "oklch(89.2% 0.037 263.6)",
+        "tonalRamp": [
+          "#070b13",
+          "#1e2533",
+          "#394254",
+          "#566177",
+          "#778399",
+          "#9aa5bb",
+          "#c0c9dc",
+          "#e8effc"
+        ]
+      },
+      "speck-light": {
+        "role": "tertiary",
+        "displayName": "Speck (light)",
+        "canonical": "#6a7a9c",
+        "oklch": "oklch(57.9% 0.056 265.1)",
+        "tonalRamp": [
+          "#060b18",
+          "#1b243a",
+          "#35425d",
+          "#526181",
+          "#7282a4",
+          "#95a5c6",
+          "#bcc9e6",
+          "#e5efff"
+        ]
+      },
+      "solid": {
+        "role": "neutral",
+        "displayName": "Solid",
+        "canonical": "#eceff4",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#404246",
+          "#5f6165",
+          "#808287",
+          "#a3a5a9",
+          "#c7c9cd",
+          "#edeef1"
+        ]
+      },
+      "on-solid": {
+        "role": "neutral",
+        "displayName": "On Solid",
+        "canonical": "#0f1218",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#23252a",
+          "#3f4249",
+          "#5d6169",
+          "#7e828a",
+          "#a1a5ad",
+          "#c6c9d0",
+          "#eceef3"
+        ]
+      },
+      "blob-eye": {
+        "role": "neutral",
+        "displayName": "Blob Eye",
+        "canonical": "#0f1218",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#23252a",
+          "#3f4249",
+          "#5d6169",
+          "#7e828a",
+          "#a1a5ad",
+          "#c6c9d0",
+          "#eceef3"
+        ]
+      },
+      "solid-light": {
+        "role": "neutral",
+        "displayName": "Solid (light)",
+        "canonical": "#141822",
+        "tonalRamp": [
+          "#090b10",
+          "#22252d",
+          "#3d424c",
+          "#5c616d",
+          "#7d828f",
+          "#a0a5b1",
+          "#c5c9d4",
+          "#ebeef6"
+        ]
+      },
+      "on-solid-light": {
+        "role": "neutral",
+        "displayName": "On Solid (light)",
+        "canonical": "#f3f4f7",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#414244",
+          "#606164",
+          "#818285",
+          "#a4a5a7",
+          "#c8c9cb",
+          "#eeeef0"
+        ]
+      },
+      "blob-eye-light": {
+        "role": "neutral",
+        "displayName": "Blob Eye (light)",
+        "canonical": "#141822",
+        "tonalRamp": [
+          "#090b10",
+          "#22252d",
+          "#3d424c",
+          "#5c616d",
+          "#7d828f",
+          "#a0a5b1",
+          "#c5c9d4",
+          "#ebeef6"
+        ]
+      },
+      "lamp-glow": {
+        "role": "light",
+        "displayName": "Lamp Glow",
+        "canonical": "rgba(255, 238, 208, 0.16)",
+        "tonalRamp": [
+          "#100a02",
+          "#2d2312",
+          "#4d4029",
+          "#6e5f45",
+          "#8f8065",
+          "#b2a389",
+          "#d4c8b2",
+          "#f6edde"
+        ]
+      },
+      "lamp-glow-edge": {
+        "role": "light",
+        "displayName": "Lamp Glow edge",
+        "canonical": "rgba(255, 238, 208, 0.05)",
+        "tonalRamp": [
+          "#100a02",
+          "#2d2312",
+          "#4d4029",
+          "#6e5f45",
+          "#8f8065",
+          "#b2a389",
+          "#d4c8b2",
+          "#f6edde"
+        ]
+      },
+      "lamp-glow-light": {
+        "role": "light",
+        "displayName": "Lamp Glow (light)",
+        "canonical": "rgba(255, 214, 150, 0.32)",
+        "tonalRamp": [
+          "#160700",
+          "#371f00",
+          "#5a3b00",
+          "#7e5a18",
+          "#a07b3d",
+          "#c29f67",
+          "#e3c495",
+          "#ffebca"
+        ]
+      },
+      "lamp-glow-edge-light": {
+        "role": "light",
+        "displayName": "Lamp Glow edge (light)",
+        "canonical": "rgba(255, 214, 150, 0.1)",
+        "tonalRamp": [
+          "#160700",
+          "#371f00",
+          "#5a3b00",
+          "#7e5a18",
+          "#a07b3d",
+          "#c29f67",
+          "#e3c495",
+          "#ffebca"
+        ]
+      },
+      "lamp-bulb": {
+        "role": "light",
+        "displayName": "Lamp Bulb",
+        "canonical": "#fff1d6",
+        "tonalRamp": [
+          "#0f0a03",
+          "#2c2414",
+          "#4b412c",
+          "#6c6049",
+          "#8d8169",
+          "#b0a48d",
+          "#d2c8b4",
+          "#f5eee0"
+        ]
+      },
+      "room-dim": {
+        "role": "light",
+        "displayName": "Room Dim",
+        "canonical": "rgba(4, 6, 10, 0.38)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#222529",
+          "#3f4248",
+          "#5d6168",
+          "#7e8389",
+          "#a1a5ac",
+          "#c6c9cf",
+          "#eceff3"
+        ]
+      },
+      "room-dim-light": {
+        "role": "light",
+        "displayName": "Room Dim (light)",
+        "canonical": "rgba(20, 24, 34, 0.07)",
+        "tonalRamp": [
+          "#090b10",
+          "#22252d",
+          "#3d424c",
+          "#5c616d",
+          "#7d828f",
+          "#a0a5b1",
+          "#c5c9d4",
+          "#ebeef6"
+        ]
+      },
+      "blob-shadow": {
+        "role": "light",
+        "displayName": "Blob Shadow",
+        "canonical": "rgba(96, 150, 255, 0.34)",
+        "tonalRamp": [
+          "#00042f",
+          "#001c60",
+          "#0f3990",
+          "#2a5abd",
+          "#4a7ee3",
+          "#70a3ff",
+          "#9dc9ff",
+          "#cfefff"
+        ]
+      },
+      "blob-shadow-edge": {
+        "role": "light",
+        "displayName": "Blob Shadow edge",
+        "canonical": "rgba(96, 150, 255, 0.1)",
+        "tonalRamp": [
+          "#00042f",
+          "#001c60",
+          "#0f3990",
+          "#2a5abd",
+          "#4a7ee3",
+          "#70a3ff",
+          "#9dc9ff",
+          "#cfefff"
+        ]
+      },
+      "blob-shadow-light": {
+        "role": "light",
+        "displayName": "Blob Shadow (light)",
+        "canonical": "rgba(20, 24, 34, 0.34)",
+        "tonalRamp": [
+          "#090b10",
+          "#22252d",
+          "#3d424c",
+          "#5c616d",
+          "#7d828f",
+          "#a0a5b1",
+          "#c5c9d4",
+          "#ebeef6"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "alpha of ink",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#404246",
+          "#5f6165",
+          "#808287",
+          "#a3a5a9",
+          "#c7c9cd",
+          "#edeef1"
+        ]
+      },
+      "fill": {
+        "role": "neutral",
+        "displayName": "Veil",
+        "canonical": "alpha of ink",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#404246",
+          "#5f6165",
+          "#808287",
+          "#a3a5a9",
+          "#c7c9cd",
+          "#edeef1"
+        ]
+      },
+      "fill-hover": {
+        "role": "neutral",
+        "displayName": "Veil hover",
+        "canonical": "alpha of ink",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#404246",
+          "#5f6165",
+          "#808287",
+          "#a3a5a9",
+          "#c7c9cd",
+          "#edeef1"
+        ]
+      },
+      "sketch": {
+        "role": "neutral",
+        "displayName": "Sketch Ink",
+        "canonical": "alpha of ink",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#404246",
+          "#5f6165",
+          "#808287",
+          "#a3a5a9",
+          "#c7c9cd",
+          "#edeef1"
+        ]
+      },
+      "line-light": {
+        "role": "neutral",
+        "displayName": "Hairline (light)",
+        "canonical": "alpha of ink-light",
+        "tonalRamp": [
+          "#090b10",
+          "#22252d",
+          "#3d424c",
+          "#5c616d",
+          "#7d828f",
+          "#a0a5b1",
+          "#c5c9d4",
+          "#ebeef6"
+        ]
+      },
+      "fill-light": {
+        "role": "neutral",
+        "displayName": "Veil (light)",
+        "canonical": "alpha of ink-light",
+        "tonalRamp": [
+          "#090b10",
+          "#22252d",
+          "#3d424c",
+          "#5c616d",
+          "#7d828f",
+          "#a0a5b1",
+          "#c5c9d4",
+          "#ebeef6"
+        ]
+      },
+      "fill-hover-light": {
+        "role": "neutral",
+        "displayName": "Veil hover (light)",
+        "canonical": "alpha of ink-light",
+        "tonalRamp": [
+          "#090b10",
+          "#22252d",
+          "#3d424c",
+          "#5c616d",
+          "#7d828f",
+          "#a0a5b1",
+          "#c5c9d4",
+          "#ebeef6"
+        ]
+      },
+      "sketch-light": {
+        "role": "neutral",
+        "displayName": "Sketch Ink (light)",
+        "canonical": "alpha of ink-light",
+        "tonalRamp": [
+          "#090b10",
+          "#22252d",
+          "#3d424c",
+          "#5c616d",
+          "#7d828f",
+          "#a0a5b1",
+          "#c5c9d4",
+          "#ebeef6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The Home name-led headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Each inner page's h1."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Next-page link label; room rows use a smaller step."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "h2 section headings."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "One muted display line directly under the Home headline."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The one plain sentence under a headline, max 36rem."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Pills and nav links."
+      }
+    },
+    "themes": {
+      "default": "dark",
+      "switch": "[data-theme=\"light\"] on <html>, persisted in localStorage(\"theme\"), swapped inside a view transition",
+      "lightTokens": "every *-light color token replaces its unsuffixed counterpart; --pool-opacity 0.55 dark, 0.7 light"
+    },
+    "fonts": [
+      {
+        "family": "Bricolage Grotesque",
+        "axes": "wght 200-800, wdth 75-100%, opsz auto",
+        "files": [
+          "public/fonts/bricolage-grotesque-latin.woff2",
+          "public/fonts/bricolage-grotesque-latin-ext.woff2"
+        ]
+      },
+      {
+        "family": "Hanken Grotesk",
+        "axes": "wght 100-900",
+        "files": [
+          "public/fonts/hanken-grotesk-latin.woff2",
+          "public/fonts/hanken-grotesk-latin-ext.woff2"
+        ]
+      }
+    ],
+    "roomLight": {
+      "dim": {
+        "dark": "rgba(4,6,10,0.38)",
+        "light": "rgba(20,24,34,0.07)",
+        "layer": "position fixed, z-index -1 inside main: over the backdrop, under all content"
+      },
+      "glow": {
+        "dark": "radial-gradient(closest-side, rgba(255,238,208,0.16), rgba(255,238,208,0.05) 55%, transparent)",
+        "light": "radial-gradient(closest-side, rgba(255,214,150,0.32), rgba(255,214,150,0.1) 55%, transparent)",
+        "size": "520px"
+      },
+      "beam": {
+        "fill": "linear fade of #fff1d6 from 0.55 to 0, Gaussian blur 7",
+        "onOpacity": 0.6
+      },
+      "trigger": "blob:wake document event, sessionStorage blobAwake"
+    },
+    "sketch": {
+      "library": "roughjs (build time)",
+      "roughness": "1.1 to 1.25; hatch 1.6",
+      "bowing": 1.4,
+      "strokeWidth": 1.5,
+      "hatchStrokeWidth": 0.9,
+      "seeds": "fixed, incrementing",
+      "penFilter": "feTurbulence fractalNoise baseFrequency 0.035 numOctaves 2 seed 4 into feDisplacementMap scale 1.8",
+      "scene": "viewBox 0 0 560 280: snake plant, pothos, loveseat, floor lamp"
+    },
+    "shadows": [
+      {
+        "name": "blob-contact",
+        "value": "radial-gradient(closest-side, rgba(96,150,255,0.34), rgba(96,150,255,0.1) 60%, transparent)",
+        "purpose": "Blob contact shadow, dark theme; shrinks and fades with height, gone at 160px."
+      },
+      {
+        "name": "blob-contact-light",
+        "value": "radial-gradient(closest-side, rgba(20,24,34,0.34), transparent)",
+        "purpose": "Blob contact shadow, light theme."
+      }
+    ],
+    "backdrop": {
+      "pools": [
+        {
+          "name": "pool-a",
+          "size": "56vw x 70vh",
+          "drift": "38s alternate",
+          "lean": "28px x 22px"
+        },
+        {
+          "name": "pool-b",
+          "size": "44vw x 56vh",
+          "drift": "46s alternate",
+          "lean": "-18px x -14px"
+        },
+        {
+          "name": "pool-c",
+          "size": "34vw x 44vh",
+          "drift": "52s alternate",
+          "lean": "12px x 16px",
+          "opacityScale": 0.7
+        }
+      ],
+      "blur": "70px",
+      "specks": {
+        "count": 10,
+        "diameter": "1.8px to 2.8px",
+        "opacity": "0.2 to 0.35",
+        "float": "24s alternate, translate(14px, -38px)"
+      },
+      "cursorFollow": 0.04
+    },
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every transition and entrance."
+      },
+      {
+        "name": "rise",
+        "value": "1s from translateY(18px), blur(6px), opacity 0; staggered 0.08s to 0.1s",
+        "purpose": "Headline, lead and action-row entrance."
+      },
+      {
+        "name": "sketch-draw",
+        "value": "pathLength=1, stroke-dashoffset 1 to 0 over 1.5s, staggered 0.035s per stroke; hatching from +0.8s",
+        "purpose": "Ink props drawing on."
+      },
+      {
+        "name": "lamp-on",
+        "value": "on blob:wake, html[data-lamp=on]: room dim fades out over 1.8s, glow and beam (to 0.6) fade in over 1.6s; persists for the session; on from the start under reduced motion",
+        "purpose": "Room brightens a touch when the blob wakes."
+      },
+      {
+        "name": "sleep-marks",
+        "value": "three rough.js z strokes in a 30x34 box, 3.6s float staggered 1.2s, peak opacity 0.62; static at 0.4 under reduced motion",
+        "purpose": "Super subtle sleeping marks above the blob."
+      },
+      {
+        "name": "view-transition",
+        "value": "0.45s ease-out cross-page; off under reduced motion",
+        "purpose": "Page navigation and theme swap."
+      },
+      {
+        "name": "pill-press",
+        "value": "scale(0.97)",
+        "purpose": "Pill active state."
+      },
+      {
+        "name": "blob-breathe",
+        "value": "scale(0.992, 1.018) 4.2s awake; scale(1.02, 0.95) 3.4s asleep",
+        "purpose": "Idle life."
+      },
+      {
+        "name": "blob-blink",
+        "value": "eyes scaleY(0.12) 120ms, every 2.6s to 6.4s, 25% double",
+        "purpose": "Awake idle."
+      },
+      {
+        "name": "blob-physics",
+        "value": "gravity 2600px/s^2; squash spring stiffness 340, damping 15; wake hop 380px/s; click hop 520px/s; dive -420px/s then navigate after 420ms",
+        "purpose": "Flight, landing, hop and dive."
+      },
+      {
+        "name": "blob-reduced-motion",
+        "value": "awake, still on ledge, no breathing/blinks/flights; lamp on; eyes still track cursor",
+        "purpose": "prefers-reduced-motion fallback."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "nav-two-row",
+        "value": "760px"
+      },
+      {
+        "name": "stack",
+        "value": "860px"
+      }
+    ],
+    "buildNotes": [
+      "Declare backdrop-filter unprefixed only: lightningcss collapses the -webkit- and unprefixed pair.",
+      "Blob wake dispatches a blob:wake document event; the lamp listens for it.",
+      "Blob ledges: data-ledge on any element; data-ledge-x (fraction, default 0.9) and data-ledge-dx (px) set the landing point; data-ledge=\"couch\" is the sleep spot; data-next-link triggers the dive.",
+      "Resume links render only when public/resume.pdf exists."
+    ]
+  },
+  "components": [
+    {
+      "name": "Ghost Pill",
+      "kind": "button",
+      "refersTo": "pill",
+      "description": "Secondary action, such as Download resume.",
+      "html": "<a class=\"ds-pill\" href=\"#\">Download resume <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v12M6 11l6 6 6-6M5 20h14\"/></svg></a>",
+      "css": ".ds-pill{--ground:#0f1218;--ink:#eceff4;--ink-soft:#aab1c0;--ink-mute:#8c94a5;--line:rgba(236,239,244,.09);--fill:rgba(236,239,244,.055);--fill-hover:rgba(236,239,244,.1);--solid:#eceff4;--on-solid:#0f1218;--sketch:rgba(236,239,244,.82);--blob-hi:#6aa6ff;--blob-lo:#2f6fe0;--blob-eye:#0f1218;--focus:#8fbaff;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-display:\"Bricolage Grotesque\",\"Hanken Grotesk\",sans-serif;--font-body:\"Hanken Grotesk\",sans-serif;display:inline-flex;align-items:center;gap:.55em;min-height:2.75rem;padding:0 1.4rem;border-radius:999px;border:1px solid var(--line);background:var(--fill);color:var(--ink);font:500 1rem/1 var(--font-body);text-decoration:none;cursor:pointer;transition:background-color .3s var(--ease-out),transform .4s var(--ease-out)}.ds-pill:hover{background:var(--fill-hover)}.ds-pill:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.ds-pill:active{transform:scale(.97)}.ds-pill svg{width:1em;height:1em}"
+    },
+    {
+      "name": "Solid Pill",
+      "kind": "button",
+      "refersTo": "pill-solid",
+      "description": "The one primary action per view, such as See my experience.",
+      "html": "<a class=\"ds-pill-solid\" href=\"#\">See my experience</a>",
+      "css": ".ds-pill-solid{--ground:#0f1218;--ink:#eceff4;--ink-soft:#aab1c0;--ink-mute:#8c94a5;--line:rgba(236,239,244,.09);--fill:rgba(236,239,244,.055);--fill-hover:rgba(236,239,244,.1);--solid:#eceff4;--on-solid:#0f1218;--sketch:rgba(236,239,244,.82);--blob-hi:#6aa6ff;--blob-lo:#2f6fe0;--blob-eye:#0f1218;--focus:#8fbaff;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-display:\"Bricolage Grotesque\",\"Hanken Grotesk\",sans-serif;--font-body:\"Hanken Grotesk\",sans-serif;display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.4rem;border-radius:999px;border:1px solid var(--solid);background:var(--solid);color:var(--on-solid);font:500 1rem/1 var(--font-body);text-decoration:none;cursor:pointer;transition:transform .4s var(--ease-out)}.ds-pill-solid:hover{transform:translateY(-1px)}.ds-pill-solid:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.ds-pill-solid:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Floating Pill Nav",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Sticky centred pill nav; current page is a solid pill. Goes two-row in a 1.6rem panel at 760px.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a class=\"ds-nav-name\" href=\"#\">Abhigna</a><a class=\"ds-nav-link ds-on\" href=\"#\" aria-current=\"page\">Home</a><a class=\"ds-nav-link\" href=\"#\">Experience</a><a class=\"ds-nav-link\" href=\"#\">Research</a><a class=\"ds-nav-link\" href=\"#\">Projects</a><button class=\"ds-toggle\" type=\"button\" aria-label=\"Switch to light mode\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z\"/></svg></button></nav>",
+      "css": ".ds-nav{--ground:#0f1218;--ink:#eceff4;--ink-soft:#aab1c0;--ink-mute:#8c94a5;--line:rgba(236,239,244,.09);--fill:rgba(236,239,244,.055);--fill-hover:rgba(236,239,244,.1);--solid:#eceff4;--on-solid:#0f1218;--sketch:rgba(236,239,244,.82);--blob-hi:#6aa6ff;--blob-lo:#2f6fe0;--blob-eye:#0f1218;--focus:#8fbaff;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-display:\"Bricolage Grotesque\",\"Hanken Grotesk\",sans-serif;--font-body:\"Hanken Grotesk\",sans-serif;display:inline-flex;align-items:center;gap:.15rem;height:3.5rem;padding:0 .4rem 0 1.5rem;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--ground) 90%,transparent);backdrop-filter:blur(18px);color:var(--ink);font-family:var(--font-body)}.ds-nav-name{font:600 1.06rem/1 var(--font-display);letter-spacing:-.01em;color:var(--ink);text-decoration:none;margin-right:1rem}.ds-nav-link{display:inline-flex;align-items:center;height:2.6rem;padding:0 1.05rem;border-radius:999px;color:var(--ink-mute);text-decoration:none;font-size:.95rem;font-weight:500;transition:color .25s var(--ease-out),background-color .25s var(--ease-out)}.ds-nav-link:hover{color:var(--ink);background:var(--fill)}.ds-nav-link:focus-visible,.ds-toggle:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.ds-nav-link.ds-on{background:var(--solid);color:var(--on-solid)}.ds-toggle{display:grid;place-items:center;width:2.6rem;height:2.6rem;margin-left:.15rem;border:0;border-radius:999px;background:var(--fill);color:var(--ink-soft);cursor:pointer}.ds-toggle:hover{background:var(--fill-hover);color:var(--ink)}.ds-toggle:active{transform:scale(.97)}.ds-toggle svg{width:1.1rem;height:1.1rem}"
+    },
+    {
+      "name": "Theme Toggle",
+      "kind": "button",
+      "refersTo": "theme-toggle",
+      "description": "Round icon button that swaps dark and light themes.",
+      "html": "<button class=\"ds-toggle-solo\" type=\"button\" aria-label=\"Switch to light mode\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z\"/></svg></button>",
+      "css": ".ds-toggle-solo{--ground:#0f1218;--ink:#eceff4;--ink-soft:#aab1c0;--ink-mute:#8c94a5;--line:rgba(236,239,244,.09);--fill:rgba(236,239,244,.055);--fill-hover:rgba(236,239,244,.1);--solid:#eceff4;--on-solid:#0f1218;--sketch:rgba(236,239,244,.82);--blob-hi:#6aa6ff;--blob-lo:#2f6fe0;--blob-eye:#0f1218;--focus:#8fbaff;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-display:\"Bricolage Grotesque\",\"Hanken Grotesk\",sans-serif;--font-body:\"Hanken Grotesk\",sans-serif;display:grid;place-items:center;width:2.6rem;height:2.6rem;border:0;border-radius:999px;background:var(--fill);color:var(--ink-soft);cursor:pointer;transition:background-color .25s var(--ease-out),color .25s var(--ease-out)}.ds-toggle-solo:hover{background:var(--fill-hover);color:var(--ink)}.ds-toggle-solo:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.ds-toggle-solo:active{transform:scale(.97)}.ds-toggle-solo svg{width:1.1rem;height:1.1rem}"
+    },
+    {
+      "name": "Next-Page Link",
+      "kind": "custom",
+      "refersTo": "next-link",
+      "description": "Ends every page; the blob dives through it.",
+      "html": "<a class=\"ds-next\" href=\"#\"><span class=\"ds-next-lead\">Next</span><span class=\"ds-next-label\">Experience</span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-next{--ground:#0f1218;--ink:#eceff4;--ink-soft:#aab1c0;--ink-mute:#8c94a5;--line:rgba(236,239,244,.09);--fill:rgba(236,239,244,.055);--fill-hover:rgba(236,239,244,.1);--solid:#eceff4;--on-solid:#0f1218;--sketch:rgba(236,239,244,.82);--blob-hi:#6aa6ff;--blob-lo:#2f6fe0;--blob-eye:#0f1218;--focus:#8fbaff;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-display:\"Bricolage Grotesque\",\"Hanken Grotesk\",sans-serif;--font-body:\"Hanken Grotesk\",sans-serif;display:inline-flex;align-items:baseline;gap:.9rem;color:var(--ink);text-decoration:none;font-family:var(--font-body)}.ds-next-lead{font-size:.95rem;color:var(--ink-mute)}.ds-next-label{font:600 clamp(2rem,4vw,3.25rem)/1 var(--font-display);letter-spacing:-.015em}.ds-next svg{width:1.6rem;height:1.6rem;align-self:center;transition:transform .5s var(--ease-out)}.ds-next:hover svg{transform:translateX(6px)}.ds-next:hover .ds-next-label{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}.ds-next:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:999px}.ds-next:active svg{transform:translateX(3px)}"
+    },
+    {
+      "name": "Lamp Glow",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Warm room light that fades in when the blob wakes; hover previews it on.",
+      "html": "<div class=\"ds-room\"><div class=\"ds-room-glow\"></div><div class=\"ds-room-dim\"></div><span class=\"ds-room-text\">Hover to turn the lamp on</span></div>",
+      "css": ".ds-room{--ground:#0f1218;--ink:#eceff4;--ink-soft:#aab1c0;--ink-mute:#8c94a5;--line:rgba(236,239,244,.09);--fill:rgba(236,239,244,.055);--fill-hover:rgba(236,239,244,.1);--solid:#eceff4;--on-solid:#0f1218;--sketch:rgba(236,239,244,.82);--blob-hi:#6aa6ff;--blob-lo:#2f6fe0;--blob-eye:#0f1218;--focus:#8fbaff;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-display:\"Bricolage Grotesque\",\"Hanken Grotesk\",sans-serif;--font-body:\"Hanken Grotesk\",sans-serif;position:relative;width:320px;height:180px;border-radius:1.6rem;background:var(--ground);overflow:hidden;color:var(--ink-soft);font:400 1rem/1.6 var(--font-body);display:grid;place-items:center}.ds-room-glow{position:absolute;right:-90px;top:-40px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,238,208,.16),rgba(255,238,208,.05) 55%,transparent);opacity:0;transition:opacity 1.6s var(--ease-out)}.ds-room-dim{position:absolute;inset:0;background:rgba(4,6,10,.38);transition:opacity 1.8s var(--ease-out)}.ds-room-text{position:relative}.ds-room:hover .ds-room-glow{opacity:1}.ds-room:hover .ds-room-dim{opacity:0}@media (prefers-reduced-motion:reduce){.ds-room-glow{opacity:1}.ds-room-dim{opacity:0}}"
+    },
+    {
+      "name": "Room Row",
+      "kind": "card",
+      "refersTo": null,
+      "description": "Hairline-divided row linking to an inner page; a blob ledge.",
+      "html": "<a class=\"ds-row\" href=\"#\"><span class=\"ds-row-t\">Experience</span><span class=\"ds-row-l\">The jobs I've had and what I worked on.</span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-row{--ground:#0f1218;--ink:#eceff4;--ink-soft:#aab1c0;--ink-mute:#8c94a5;--line:rgba(236,239,244,.09);--fill:rgba(236,239,244,.055);--fill-hover:rgba(236,239,244,.1);--solid:#eceff4;--on-solid:#0f1218;--sketch:rgba(236,239,244,.82);--blob-hi:#6aa6ff;--blob-lo:#2f6fe0;--blob-eye:#0f1218;--focus:#8fbaff;--ease-out:cubic-bezier(0.16,1,0.3,1);--font-display:\"Bricolage Grotesque\",\"Hanken Grotesk\",sans-serif;--font-body:\"Hanken Grotesk\",sans-serif;display:grid;grid-template-columns:minmax(10rem,18rem) 1fr auto;align-items:center;gap:2rem;padding:2.6rem .25rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-family:var(--font-body)}.ds-row-t{font:600 clamp(1.6rem,2.6vw,2.25rem)/1 var(--font-display);letter-spacing:-.015em}.ds-row-l{color:var(--ink-soft);font-size:1.1rem}.ds-row svg{width:1.4rem;height:1.4rem;color:var(--ink-mute);transition:transform .5s var(--ease-out),color .3s var(--ease-out)}.ds-row:hover svg{transform:translateX(6px);color:var(--ink)}.ds-row:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.ds-row:active svg{transform:translateX(3px)}"
+    },
+    {
+      "name": "Blob Companion",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "The 64px blue companion, shown awake with its contact shadow.",
+      "html": "<div class=\"ds-blob\"><div class=\"ds-blob-shadow\"></div><svg viewBox=\"0 0 64 56\" width=\"64\" height=\"56\"><defs><radialGradient id=\"ds-blob-fill\" cx=\"40%\" cy=\"30%\" r=\"78%\"><stop offset=\"0\" stop-color=\"#6aa6ff\"/><stop offset=\"1\" stop-color=\"#2f6fe0\"/></radialGradient></defs><path d=\"M8 52 C5 30 14 8 32 8 C50 8 59 30 56 52 C46 55 18 55 8 52Z\" fill=\"url(#ds-blob-fill)\"/><path d=\"M17 22 C19 16 23 13 28 12\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\" opacity=\".28\"/><ellipse cx=\"25\" cy=\"30\" rx=\"3\" ry=\"4.2\" fill=\"#0f1218\"/><ellipse cx=\"39\" cy=\"30\" rx=\"3\" ry=\"4.2\" fill=\"#0f1218\"/><circle cx=\"24\" cy=\"28.4\" r=\"0.9\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"38\" cy=\"28.4\" r=\"0.9\" fill=\"#fff\" opacity=\".85\"/></svg></div>",
+      "css": ".ds-blob{position:relative;width:64px;height:56px;margin:24px;animation:ds-breathe 4.2s ease-in-out infinite;transform-origin:50% 93%}.ds-blob svg{display:block;position:relative}.ds-blob-shadow{position:absolute;left:5px;top:47px;width:54px;height:10px;border-radius:50%;background:radial-gradient(closest-side,rgba(96,150,255,.34),rgba(96,150,255,.1) 60%,transparent)}.ds-blob:hover{transform:translateY(-4px)}@keyframes ds-breathe{50%{transform:scale(.992,1.018)}}@media (prefers-reduced-motion:reduce){.ds-blob{animation:none}}"
+    },
+    {
+      "name": "Sketch Ink Prop",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Hand-drawn ink prop (production strokes come from rough.js at build time) under the pen-wobble filter; flips ink colour with the theme.",
+      "html": "<svg class=\"ds-sketch\" viewBox=\"0 0 120 90\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><defs><filter id=\"ds-pen\" x=\"-5%\" y=\"-5%\" width=\"110%\" height=\"110%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.035\" numOctaves=\"2\" seed=\"4\" result=\"w\"/><feDisplacementMap in=\"SourceGraphic\" in2=\"w\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"/></filter></defs><g filter=\"url(#ds-pen)\"><g stroke-width=\"1.5\"><path d=\"M10 84 C40 82 80 86 112 83\"/><path d=\"M60 82 L60 30\"/><path d=\"M40 30 L80 30 L70 6 L50 6 Z\"/></g><g stroke-width=\"1\" opacity=\".4\" transform=\"translate(1.1 -0.8)\"><path d=\"M60 82 L60 30\"/><path d=\"M40 30 L80 30 L70 6 L50 6 Z\"/></g><g stroke-width=\".9\" opacity=\".55\"><path d=\"M48 26 l6 -6 M56 26 l6 -6 M64 26 l6 -6\"/></g></g></svg>",
+      "css": ".ds-sketch{--sketch:rgba(236,239,244,.82);width:160px;stroke:var(--sketch);display:block}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Quiet Room, One Small Guest",
+    "overview": "The site is a calm, dim room. The walls are a near-black blue-grey, slow pools of blue and violet light drift behind the words, and a few faint specks float like dust in lamplight. Everything a recruiter needs (name, one plain sentence, the way into the work) sits in clean, generous type. The only thing alive is a small blue blob. It naps on a hand-drawn loveseat between two potted plants and an unlit floor lamp. On the first click, key or scroll it wakes, the lamp clicks on, the room brightens a touch, and the blob follows the visitor from ledge to ledge down every page.\n\nWarmth comes from the companion, never from decoration. The page refuses the dark-plus-neon developer template, the cold corporate product page, the generic portfolio template, anything busy or cluttered, and anything that reads as a toy. The blob stays small (64px) and the sketches stay quiet so the work leads.\n\nProps are drawn, not rendered: they should look like someone really drew them by hand, never graphical. Every stroke wobbles, bows, overshoots and doubles back the way a pen does, with light hatching and no filled shapes. The ink is white on the dark ground and flips to dark ink on the pale ground in light mode. Ink is the material; its colour follows the paper.",
+    "keyCharacteristics": [
+      "Dark default (#0f1218) with a full light theme (#f3f4f7) swapped by one `data-theme` attribute.",
+      "One saturated hue, the blob's blue, which also carries focus and text selection.",
+      "Every pill is fully rounded on a faint translucent fill with a hairline border.",
+      "Bricolage Grotesque display over Hanken Grotesk body, both self-hosted variable fonts.",
+      "A lively but quiet backdrop: three blurred light pools and ten drifting specks that lean toward the cursor.",
+      "A physics-driven companion with sleep, wake, hop, ledge landing and a dive through the next-page link.",
+      "A room light: Home opens slightly dimmed with the lamp off, and waking the blob turns it on with a faint warm glow."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "The blob's blue family is the only saturated colour on the page, and it marks only the companion, focus and selection. Components stay ink on veil. The lamp's warm glow is light in the room, not a second accent: it never colours text, borders or components.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Follows the Paper Rule",
+        "body": "Sketch strokes, sleep marks, the blob's eyes and the contact shadow take their colour from the theme: light ink on the dark ground, dark ink on the pale ground. A white-ink prop on the light theme is a bug.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shared Tracking Rule",
+        "body": "Every display-face size uses -0.015em tracking and weight 600 (500 for the subtitle line). No uppercase, no wide-tracked labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lit Room Rule",
+        "body": "Depth is light in the room, not shadows under cards. Add a pool or the lamp's glow before adding a shadow, and never give a component a drop shadow. Room-light changes stay subtle and never dim the text.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Soft Corner Rule",
+        "body": "Nothing clickable has a square or slightly rounded corner. If it is a pill it is 999px; if it cannot be a pill it is the 1.6rem panel.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** read every colour from the custom properties so both themes stay in sync; a new colour needs a dark and a light value.",
+      "**Do** make every pill 999px with a hairline border on the veil fill (rgba ink at 5.5%), and use the solid pill for at most one primary action per view.",
+      "**Do** end every page with the next-page link and give it `data-ledge=\"next\"` and `data-next-link`.",
+      "**Do** mark the surfaces the blob should rest on with `data-ledge`, especially page titles and row items.",
+      "**Do** draw new props as rough.js Sketch Ink line work (roughness 1.1 to 1.25, bowing 1.4, fixed seed) through the pen filter in `var(--sketch)`, so they look really hand-drawn and flip with the theme.",
+      "**Do** keep every animation on `cubic-bezier(0.16, 1, 0.3, 1)` and give every motion a reduced-motion fallback.",
+      "**Do** declare `backdrop-filter` unprefixed only."
+    ],
+    "donts": [
+      "**Don't** introduce a second saturated colour, neon accents or glow effects; the blue belongs to the blob.",
+      "**Don't** add drop shadows to cards, pills or panels; depth comes from the light pools.",
+      "**Don't** give the blob arms, legs, a mouth or a larger size than 64px, and don't add a second character.",
+      "**Don't** fill sketched props with colour, draw them with clean geometric strokes, or swap them for rendered illustrations or stock imagery.",
+      "**Don't** make the lamp change a dramatic contrast: the dim veil stays at or under 0.38 (dark) and 0.07 (light) opacity, and it never sits over text.",
+      "**Don't** put an eyebrow, kicker pill or uppercase label above a heading.",
+      "**Don't** use a photo of Abhigna.",
+      "**Don't** let the backdrop compete with the text: pools stay blurred at 70px and specks stay under 0.35 opacity."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "902495ec667da001f1afff42e64123a841135574420f93915361eeca81d656b5"
+  }
+}

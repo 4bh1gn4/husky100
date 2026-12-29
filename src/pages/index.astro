@@ -1,0 +1,276 @@
+---
+import Base from "../layouts/Base.astro";
+import Couch from "../components/Couch.astro";
+import { hasResume, resumeUrl, url } from "../site";
+import { work, research, leadership, education } from "../content";
+
+const now = [
+  { what: work[0].role, where: work[0].org },
+  { what: "Research assistant", where: research.map((r) => r.org).join(" and ") },
+  { what: leadership[0].role, where: leadership[0].org },
+  { what: "B.S. Computer Science, GPA " + education.gpa, where: "UW Bothell, class of 2028" },
+];
+
+const rooms = [
+  { href: "/experience/", title: "Experience", line: "Six roles, from teaching kids to code to building AI tools." },
+  { href: "/research/", title: "Research", line: "Catching AI-made bug reports, and co-designing a health app with older adults." },
+  { href: "/projects/", title: "Projects", line: "A focus extension, a trip planner, open-source fixes and more." },
+];
+---
+
+<Base title="Home" current="home">
+  <section class="hero">
+    <div class="copy">
+      <h1>Hi, I'm Abhigna.</h1>
+      <p class="role">Software engineering × product thinking.</p>
+      <p class="line">
+        I build software that makes everyday things easier, especially for people who don't see themselves as
+        "tech people."
+      </p>
+      <div class="acts">
+        <a class="pill pill--solid" href={url("/experience/")}>See my experience</a>
+        {
+          hasResume && (
+            <a class="pill" href={resumeUrl} download>
+              Download resume
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v12M6 11l6 6 6-6M5 20h14" />
+              </svg>
+            </a>
+          )
+        }
+      </div>
+    </div>
+    <div class="nook">
+      <Couch />
+    </div>
+  </section>
+
+  <section class="now" aria-labelledby="now-title">
+    <h2 id="now-title">Right now</h2>
+    <ul>
+      {
+        now.map((n) => (
+          <li>
+            <span class="what">{n.what}</span>
+            <span class="where">{n.where}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="why" aria-labelledby="why-title">
+    <h2 id="why-title">Why I build</h2>
+    <div class="why-body">
+      <p class="big">
+        Every classroom has a seating chart, even when nobody makes one. In mine, there's always an extra chair.
+      </p>
+      <p>
+        Somewhere around that table is the person I most want to build for: the one who almost didn't come because
+        they'd already decided technology wasn't for them. I recognize that person, but I don't presume to know what
+        they need. So, I ask.
+      </p>
+      <p>
+        That's how I work. At HealthMate we design with older adults, not just for them. At Washington Generators I
+        sat with a teammate until a day of her week turned into a tool. At iCode, "I'm not sure, let's find out" turned
+        out to be the most useful thing I teach.
+      </p>
+    </div>
+  </section>
+
+  <section class="rooms" aria-labelledby="rooms-title">
+    <h2 id="rooms-title">Have a look around</h2>
+    <ul>
+      {
+        rooms.map((r) => (
+          <li>
+            <a href={url(r.href)} data-ledge data-ledge-x="0.93">
+              <span class="t">{r.title}</span>
+              <span class="l">{r.line}</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    min-height: calc(100vh - 5.1rem);
+    min-height: calc(100svh - 5.1rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 3rem;
+    padding: 2rem var(--page-x) 6rem;
+  }
+  h1 {
+    font-size: clamp(3.25rem, 7.4vw, 6rem);
+    letter-spacing: -0.015em;
+    animation: rise 1s var(--ease-out) both;
+  }
+  .role {
+    margin-top: 1.1rem;
+    font: 500 clamp(1.25rem, 2vw, 1.6rem) / 1.25 var(--font-display);
+    letter-spacing: -0.015em;
+    color: var(--ink-soft);
+    animation: rise 1s 0.08s var(--ease-out) both;
+  }
+  .line {
+    margin-top: 1.4rem;
+    max-width: 36rem;
+    font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    animation: rise 1s 0.16s var(--ease-out) both;
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+    animation: rise 1s 0.24s var(--ease-out) both;
+  }
+  .nook {
+    display: flex;
+    justify-content: center;
+    align-self: center;
+  }
+
+  .now {
+    padding: 2rem var(--page-x) 2rem;
+  }
+  .now ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    border-top: 0;
+    gap: 0;
+  }
+  .now li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.6rem 1.5rem 1.6rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .what {
+    font: 600 1.15rem / 1.3 var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  .where {
+    color: var(--ink-mute);
+  }
+  .why {
+    display: grid;
+    grid-template-columns: minmax(10rem, 18rem) minmax(0, 44rem);
+    gap: 2rem;
+    padding: 5rem var(--page-x) 2rem;
+  }
+  .why h2 {
+    margin: 0.4rem 0 0;
+  }
+  .why-body p {
+    color: var(--ink-soft);
+    font-size: 1.12rem;
+    line-height: 1.65;
+    margin-top: 1.2rem;
+  }
+  .why-body .big {
+    margin-top: 0;
+    color: var(--ink);
+    font: 500 clamp(1.5rem, 2.6vw, 2.1rem) / 1.3 var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  .rooms {
+    padding: 4rem var(--page-x) 0;
+  }
+  h2 {
+    font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+    margin-bottom: 2rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  li a {
+    display: grid;
+    grid-template-columns: minmax(10rem, 18rem) 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    padding: 2.6rem 0.25rem;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .t {
+    font: 600 clamp(1.6rem, 2.6vw, 2.25rem) / 1 var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  .l {
+    color: var(--ink-soft);
+    font-size: 1.1rem;
+  }
+  li svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    color: var(--ink-mute);
+    transition: transform 0.5s var(--ease-out), color 0.3s var(--ease-out);
+  }
+  .t,
+  .l {
+    transition: transform 0.5s var(--ease-out);
+  }
+  li a:hover .t,
+  li a:hover .l {
+    transform: translateX(0.75rem);
+  }
+  li a:hover svg {
+    transform: translateX(6px);
+    color: var(--ink);
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+      filter: blur(6px);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .why {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding-top: 3rem;
+      min-height: 0;
+    }
+    .nook {
+      justify-content: flex-start;
+      padding-bottom: 0;
+    }
+    li a {
+      grid-template-columns: 1fr auto;
+      gap: 0.4rem 1rem;
+      padding: 1.8rem 0.25rem;
+    }
+    .l {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    li svg {
+      grid-row: 1 / 3;
+      grid-column: 2;
+    }
+  }
+</style>

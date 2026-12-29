@@ -1,0 +1,19 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import Entry from "../../components/Entry.astro";
+import { research } from "../../content";
+---
+
+<Base title="Research" current="research" description="Abhigna's research in cybersecurity and human-computer interaction at UW Bothell.">
+  <PageIntro title="Research" line="Cybersecurity and human-computer interaction at UW Bothell." />
+  <section class="block" aria-label="Research projects">
+    {research.map((e) => <Entry entry={e} />)}
+  </section>
+</Base>
+
+<style>
+  .block {
+    padding: 0 var(--page-x) 1rem;
+  }
+</style>

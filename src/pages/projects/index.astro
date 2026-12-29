@@ -1,0 +1,19 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import Entry from "../../components/Entry.astro";
+import { projects } from "../../content";
+---
+
+<Base title="Projects" current="projects" description="Open-source work, hackathon builds and other projects by Abhigna.">
+  <PageIntro title="Projects" line="A Chrome extension, a trip planner, open-source fixes, a hackathon build, and the site you're on." />
+  <section class="block" aria-label="Projects">
+    {projects.map((e) => <Entry entry={e} />)}
+  </section>
+</Base>
+
+<style>
+  .block {
+    padding: 0 var(--page-x) 1rem;
+  }
+</style>

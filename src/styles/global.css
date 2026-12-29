@@ -1,0 +1,223 @@
+/* Fonts: self-hosted variable files (one file per subset serves every weight). */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url("/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url("/fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Tokens. Dark is the default; [data-theme="light"] swaps the ground and ink. */
+:root {
+  color-scheme: dark;
+  --ground: #0f1218;
+  --ink: #eceff4;
+  --ink-soft: #aab1c0;
+  --ink-mute: #8c94a5;
+  --line: rgba(236, 239, 244, 0.09);
+  --fill: rgba(236, 239, 244, 0.055);
+  --fill-hover: rgba(236, 239, 244, 0.1);
+  --solid: #eceff4;
+  --on-solid: #0f1218;
+  --sketch: rgba(236, 239, 244, 0.82);
+  --pool-a: #1d3566;
+  --pool-b: #2a2550;
+  --pool-c: #173f4a;
+  --pool-opacity: 0.55;
+  --speck: #cfdcf5;
+  --blob-hi: #b3c1ff;
+  --blob-mid: #7f93f2;
+  --blob-lo: #5468d8;
+  --blob-eye: #0f1218;
+  --focus: #8fbaff;
+
+  --font-display: "Bricolage Grotesque", "Hanken Grotesk", sans-serif;
+  --font-body: "Hanken Grotesk", sans-serif;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --page-x: clamp(1.25rem, 8vw, 10rem);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --ground: #f3f4f7;
+  --ink: #141822;
+  --ink-soft: #4a5263;
+  --ink-mute: #5d6576;
+  --line: rgba(20, 24, 34, 0.1);
+  --fill: rgba(20, 24, 34, 0.045);
+  --fill-hover: rgba(20, 24, 34, 0.08);
+  --solid: #141822;
+  --on-solid: #f3f4f7;
+  --sketch: rgba(20, 24, 34, 0.78);
+  --pool-a: #b9cdf5;
+  --pool-b: #d9cff2;
+  --pool-c: #bfe3e6;
+  --pool-opacity: 0.7;
+  --speck: #6a7a9c;
+  --blob-hi: #b3c1ff;
+  --blob-mid: #7f93f2;
+  --blob-lo: #5468d8;
+  --blob-eye: #141822;
+  --focus: #2f6fe0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip; /* never scroll sideways, even when the blob is off-screen */
+  background: var(--ground);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.5s var(--ease-out), color 0.5s var(--ease-out);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+::selection {
+  background: var(--blob-lo);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+html {
+  scrollbar-color: var(--fill-hover) transparent;
+}
+
+/* Pills: every pill is fully rounded on a faint fill with a hairline border. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 2.75rem;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--fill);
+  color: var(--ink);
+  font: 500 1rem/1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out), transform 0.4s var(--ease-out),
+    border-color 0.3s var(--ease-out);
+}
+.pill:hover {
+  background: var(--fill-hover);
+}
+.pill:active {
+  transform: scale(0.97);
+}
+.pill--solid {
+  background: var(--solid);
+  border-color: var(--solid);
+  color: var(--on-solid);
+}
+.pill--solid:hover {
+  background: var(--solid);
+  transform: translateY(-1px);
+}
+.pill svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Cross-page view transitions (progressive: browsers without support just navigate). */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  @view-transition {
+    navigation: none;
+  }
+}

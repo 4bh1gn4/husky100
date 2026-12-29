@@ -1,0 +1,114 @@
+---
+// Slow, blurred pools of light plus a few drifting specks. Lively, never loud.
+const specks = [
+  [18, 14, 1.2, 0.3, 0], [68, 9, 1, 0.25, 3], [86, 34, 1.4, 0.35, 6], [92, 70, 1, 0.3, 2],
+  [57, 61, 1.1, 0.25, 8], [43, 88, 1, 0.3, 5], [8, 26, 1.2, 0.25, 9], [30, 72, 1.3, 0.22, 1],
+  [76, 82, 1, 0.28, 7], [50, 30, 0.9, 0.2, 4],
+];
+---
+
+<div class="backdrop" aria-hidden="true">
+  <div class="pool pool-a"></div>
+  <div class="pool pool-b"></div>
+  <div class="pool pool-c"></div>
+  {
+    specks.map(([x, y, r, o, d]) => (
+      <span class="speck" style={`left:${x}%;top:${y}%;width:${r * 2}px;height:${r * 2}px;opacity:${o};animation-delay:-${d * 3}s`} />
+    ))
+  }
+</div>
+
+<style>
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    --mx: 0;
+    --my: 0;
+  }
+  .pool {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: var(--pool-opacity);
+    transition: background 0.6s var(--ease-out), opacity 0.6s var(--ease-out);
+    will-change: transform;
+  }
+  .pool-a {
+    width: 56vw;
+    height: 70vh;
+    right: -8vw;
+    top: 8vh;
+    background: radial-gradient(circle, var(--pool-a) 0%, transparent 70%);
+    animation: drift-a 38s ease-in-out infinite alternate;
+    translate: calc(var(--mx) * 28px) calc(var(--my) * 22px);
+  }
+  .pool-b {
+    width: 44vw;
+    height: 56vh;
+    left: -12vw;
+    top: 46vh;
+    background: radial-gradient(circle, var(--pool-b) 0%, transparent 70%);
+    animation: drift-b 46s ease-in-out infinite alternate;
+    translate: calc(var(--mx) * -18px) calc(var(--my) * -14px);
+  }
+  .pool-c {
+    width: 34vw;
+    height: 44vh;
+    left: 34vw;
+    top: -14vh;
+    background: radial-gradient(circle, var(--pool-c) 0%, transparent 70%);
+    animation: drift-c 52s ease-in-out infinite alternate;
+    translate: calc(var(--mx) * 12px) calc(var(--my) * 16px);
+    opacity: calc(var(--pool-opacity) * 0.7);
+  }
+  .speck {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--speck);
+    animation: float 24s ease-in-out infinite alternate;
+  }
+  @keyframes drift-a {
+    to {
+      transform: translate(-6vw, 8vh) scale(1.08);
+    }
+  }
+  @keyframes drift-b {
+    to {
+      transform: translate(7vw, -6vh) scale(0.94);
+    }
+  }
+  @keyframes drift-c {
+    to {
+      transform: translate(-5vw, 6vh) scale(1.1);
+    }
+  }
+  @keyframes float {
+    to {
+      transform: translate(14px, -38px);
+    }
+  }
+</style>
+
+<script>
+  // Pools lean gently toward the cursor.
+  const el = document.querySelector<HTMLElement>(".backdrop");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (el && !reduce) {
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const tick = () => {
+      x += (tx - x) * 0.04;
+      y += (ty - y) * 0.04;
+      el.style.setProperty("--mx", x.toFixed(3));
+      el.style.setProperty("--my", y.toFixed(3));
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.001 ? requestAnimationFrame(tick) : 0;
+    };
+    window.addEventListener("pointermove", (e) => {
+      tx = (e.clientX / innerWidth) * 2 - 1;
+      ty = (e.clientY / innerHeight) * 2 - 1;
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+  }
+</script>

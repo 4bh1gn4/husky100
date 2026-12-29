@@ -1,0 +1,186 @@
+---
+import { hasResume, resumeUrl, url } from "../site";
+interface Props {
+  current: string;
+}
+const { current } = Astro.props;
+const links = [
+  { id: "home", href: "/", label: "Home" },
+  { id: "experience", href: "/experience/", label: "Experience" },
+  { id: "research", href: "/research/", label: "Research" },
+  { id: "projects", href: "/projects/", label: "Projects" },
+];
+---
+
+<header class="bar">
+  <nav class="nav" aria-label="Main">
+    <ul>
+      {
+        links.map((l) => (
+          <li>
+            <a href={url(l.href)} class:list={["link", { on: l.id === current }]} aria-current={l.id === current ? "page" : undefined}>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    {hasResume ? <a class="link resume" href={resumeUrl} download>Resume</a> : <span class="resume" aria-hidden="true"></span>}
+    <button class="toggle" type="button" aria-label="Switch to light mode" data-theme-toggle>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path>
+      </svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path>
+      </svg>
+    </button>
+  </nav>
+</header>
+
+<style>
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    padding: 1.6rem var(--page-x) 0;
+    pointer-events: none;
+  }
+  .nav {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    height: 3.5rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--ground) 90%, transparent);
+    backdrop-filter: blur(18px);
+    max-width: 100%;
+  }
+  ul {
+    display: flex;
+    gap: 0.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    height: 2.6rem;
+    padding: 0 1.05rem;
+    border-radius: 999px;
+    color: var(--ink-mute);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 0.25s var(--ease-out), background-color 0.25s var(--ease-out);
+  }
+  .link:hover {
+    color: var(--ink);
+    background: var(--fill);
+  }
+  .link.on {
+    background: var(--solid);
+    color: var(--on-solid);
+  }
+  .resume {
+    margin-left: 0.4rem;
+  }
+  .toggle {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    margin-left: 0.15rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+  }
+  .toggle:hover {
+    background: var(--fill-hover);
+    color: var(--ink);
+  }
+  .toggle svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    grid-area: 1 / 1;
+    transition: opacity 0.4s var(--ease-out), transform 0.6s var(--ease-out);
+  }
+  .sun {
+    opacity: 0;
+    transform: rotate(-60deg) scale(0.6);
+  }
+  :global([data-theme="light"]) .sun {
+    opacity: 1;
+    transform: none;
+  }
+  :global([data-theme="light"]) .moon {
+    opacity: 0;
+    transform: rotate(60deg) scale(0.6);
+  }
+
+  /* Phones: one compact pill row, so every item stays visible. */
+  @media (max-width: 760px) {
+    .bar {
+      padding: 0.75rem 0.75rem 0;
+    }
+    .nav {
+      width: 100%;
+      height: auto;
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      grid-template-areas: "links resume toggle";
+      row-gap: 0.35rem;
+      padding: 0.35rem;
+      border-radius: 999px;
+    }
+    .resume {
+      grid-area: resume;
+      margin: 0;
+    }
+    .toggle {
+      grid-area: toggle;
+    }
+    ul {
+      grid-area: links;
+      justify-content: space-between;
+    }
+    .link {
+      padding: 0 0.6rem;
+      font-size: 0.86rem;
+    }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  const root = document.documentElement;
+  const sync = () => {
+    const light = root.dataset.theme === "light";
+    btn?.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", light ? "#f3f4f7" : "#0f1218");
+  };
+  sync();
+  btn?.addEventListener("click", () => {
+    const nextTheme = root.dataset.theme === "light" ? "dark" : "light";
+    const apply = () => {
+      root.dataset.theme = nextTheme;
+      sync();
+    };
+    try {
+      localStorage.setItem("theme", nextTheme);
+    } catch (e) {}
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ((document as any).startViewTransition && !reduce) (document as any).startViewTransition(apply);
+    else apply();
+  });
+</script>

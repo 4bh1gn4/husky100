@@ -1,0 +1,173 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import Entry from "../../components/Entry.astro";
+import Sketch from "../../components/Sketch.astro";
+import { work, leadership, education, skills } from "../../content";
+---
+
+<Base title="Experience" current="experience" description="Abhigna's work experience, leadership, education and skills.">
+  <PageIntro title="Experience" line="Where I've worked, what I built there, and who it was for." />
+
+  <section class="block" aria-labelledby="work-title">
+    <h2 id="work-title">Work</h2>
+    {work.map((e) => <Entry entry={e} />)}
+  </section>
+
+  <section class="block" aria-labelledby="lead-title">
+    <h2 id="lead-title">Leadership</h2>
+    {leadership.map((e) => <Entry entry={e} />)}
+  </section>
+
+  <section class="block" aria-labelledby="edu-title">
+    <h2 id="edu-title">Education</h2>
+    <article class="edu">
+      <div class="side">
+        <Sketch name="education" />
+        <p class="when">{education.when}</p>
+      </div>
+      <div>
+        <h3><span data-ledge data-ledge-x="1" data-ledge-dx="40">{education.school}</span></h3>
+        <p class="role">{education.degree}</p>
+        <p class="role">{education.minors}</p>
+        <dl>
+          <div>
+            <dt>GPA</dt>
+            <dd>{education.gpa}</dd>
+          </div>
+          <div>
+            <dt>Honors</dt>
+            <dd>{education.honors.join(" · ")}</dd>
+          </div>
+          <div>
+            <dt>Speaks</dt>
+            <dd>{education.languages.join(" · ")}</dd>
+          </div>
+        </dl>
+      </div>
+    </article>
+  </section>
+
+  <section class="block" aria-labelledby="skills-title">
+    <h2 id="skills-title">Toolbox</h2>
+    <div class="skills">
+      {
+        skills.map((g) => (
+          <div class="group">
+            <h3>{g.group}</h3>
+            <ul>
+              {g.items.map((s) => (
+                <li>{s}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .block {
+    padding: 2.5rem var(--page-x) 1rem;
+  }
+  h2 {
+    font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+    font-weight: 600;
+    color: var(--ink-mute);
+    margin-bottom: 0.5rem;
+  }
+  .edu {
+    display: grid;
+    grid-template-columns: minmax(9rem, 13rem) minmax(0, 46rem);
+    gap: 3.5rem;
+    padding: 3.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .side :global(.sketch) {
+    margin-bottom: 1rem;
+  }
+  .when {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .edu h3 {
+    font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+    line-height: 1.05;
+  }
+  .edu h3 span {
+    display: inline-block;
+  }
+  .role {
+    margin-top: 0.5rem;
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+  }
+  dl {
+    display: grid;
+    gap: 0.7rem;
+    margin: 1.75rem 0 0;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem;
+  }
+  dt {
+    color: var(--ink-mute);
+  }
+  dd {
+    margin: 0;
+    color: var(--ink);
+  }
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 2.5rem 3rem;
+    padding: 3rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .group h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .group ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .group li {
+    padding: 0.38rem 0.85rem;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+  @media (max-width: 760px) {
+    .edu {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      padding: 2.5rem 0;
+    }
+    .side {
+      flex-direction: row;
+      align-items: center;
+      gap: 1rem;
+    }
+    .side :global(.sketch) {
+      width: 6rem;
+      margin: 0;
+    }
+    dl div {
+      grid-template-columns: 5rem 1fr;
+    }
+  }
+</style>

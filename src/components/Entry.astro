@@ -1,0 +1,175 @@
+---
+import Sketch from "./Sketch.astro";
+import type { Entry } from "../content";
+
+interface Props {
+  entry: Entry;
+}
+const { entry } = Astro.props;
+---
+
+<article class="entry">
+  <div class="side">
+    <Sketch name={entry.sketch} />
+    <p class="when">{entry.when}</p>
+    {entry.where && <p class="where">{entry.where}</p>}
+  </div>
+  <div class="main">
+    <h3><span data-ledge data-ledge-x="1" data-ledge-dx="40">{entry.org}</span></h3>
+    <p class="role">{entry.role}</p>
+    <ul class="points">
+      {entry.points.map((p) => <li>{p}</li>)}
+    </ul>
+    {entry.note && <blockquote>{entry.note}</blockquote>}
+    {
+      entry.links && (
+        <p class="links">
+          {entry.links.map((l) => (
+            <a href={l.href} rel="noopener">
+              {l.label}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" />
+              </svg>
+            </a>
+          ))}
+        </p>
+      )
+    }
+    {
+      entry.tags && (
+        <ul class="tags" aria-label="Tools and topics">
+          {entry.tags.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .entry {
+    display: grid;
+    grid-template-columns: minmax(9rem, 13rem) minmax(0, 46rem);
+    gap: 3.5rem;
+    padding: 3.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .side :global(.sketch) {
+    margin-bottom: 1rem;
+  }
+  .when {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .where {
+    font-size: 0.95rem;
+    color: var(--ink-mute);
+  }
+  h3 {
+    font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+    letter-spacing: -0.015em;
+    line-height: 1.05;
+  }
+  h3 span {
+    display: inline-block;
+  }
+  .role {
+    margin-top: 0.5rem;
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+  }
+  .points {
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.85rem;
+  }
+  .points li {
+    position: relative;
+    padding-left: 1.4rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+  .points li::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.72em;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--blob-mid);
+  }
+  blockquote {
+    margin: 1.75rem 0 0;
+    padding: 0.2rem 0 0.2rem 1.25rem;
+    border-left: 2px solid var(--blob-mid);
+    font: 500 1.12rem / 1.5 var(--font-display);
+    color: var(--ink);
+    max-width: 40rem;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.25s var(--ease-out);
+  }
+  .links a:hover {
+    text-decoration-color: currentColor;
+  }
+  .links svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 1.6rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tags li {
+    padding: 0.32rem 0.8rem;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
+  @media (max-width: 760px) {
+    .entry {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      padding: 2.5rem 0;
+    }
+    .side {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 1rem;
+    }
+    .side :global(.sketch) {
+      width: 6rem;
+      margin: 0 0.5rem 0 0;
+    }
+  }
+</style>
